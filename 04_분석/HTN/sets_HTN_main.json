@@ -1,0 +1,266 @@
+{
+ "tag": "HTN",
+ "outcome_column": "ext__htn_cases",
+ "outcome_label_en": "People treated for hypertension (ICD-10 I10-I15), NHIS regional health care utilisation statistics, annual, 2011-2024",
+ "disease_en": "Hypertension (treated people)",
+ "disease_ko": "Hypertension (treated people)",
+ "pathway": "physical activity and facilities, lifestyle risk, deprivation and screening",
+ "offset": "ext__htn_pop",
+ "exclude_years": [],
+ "forced": [
+  "ext__urban_population_share",
+  "ext__physicians_per_1000",
+  "ext__sex_ratio",
+  "ext__fiscal_independence",
+  "ext__pop80_share"
+ ],
+ "negative_controls": [
+  "ext__hit_and_run_rate",
+  "ext__traffic_culture_index",
+  "ext__fires_per_10000"
+ ],
+ "offset_E_column": "E_std",
+ "offset_E_file": "HTN_Estd.csv",
+ "offset_E_label": "age-standardised expected treated people (indirect standardisation to national annual rates)",
+ "graph": "593-edge contact graph (ST_GRAPH)",
+ "population_override": [
+  {
+   "year": 2023,
+   "fbd_region": "경상남도창원시",
+   "population": 1009038,
+   "source": "KOSIS 2023 resident registration total, integrated Changwon city (corrected 2023 population)"
+  }
+ ],
+ "sensitivity_only_extra": [
+  "ext__tertiary_educated_share",
+  "ext__medical_aid_care_share"
+ ],
+ "version": "main",
+ "main_set": "S1_narrative_full",
+ "fixed_on": "before model fitting",
+ "sets": {
+  "S1_narrative_full": [
+   "ext__walking_rate",
+   "ext__moderate_pa_rate",
+   "ext__public_sport_fac_per100k",
+   "ext__village_sport_fac_per100k",
+   "ext__obesity_rate",
+   "ext__smoking_rate",
+   "ext__high_risk_drinking",
+   "ext__basic_livelihood_rate",
+   "ext__screening_uptake"
+  ],
+  "S2_core": [
+   "ext__walking_rate",
+   "ext__public_sport_fac_per100k",
+   "ext__obesity_rate",
+   "ext__basic_livelihood_rate",
+   "ext__screening_uptake"
+  ],
+  "S3_physical_activity": [
+   "ext__walking_rate",
+   "ext__moderate_pa_rate",
+   "ext__public_sport_fac_per100k",
+   "ext__village_sport_fac_per100k"
+  ],
+  "S4_lifestyle_risk": [
+   "ext__obesity_rate",
+   "ext__smoking_rate",
+   "ext__high_risk_drinking"
+  ],
+  "S5_deprivation_care": [
+   "ext__basic_livelihood_rate",
+   "ext__screening_uptake"
+  ],
+  "S6_risk_deprivation": [
+   "ext__obesity_rate",
+   "ext__smoking_rate",
+   "ext__high_risk_drinking",
+   "ext__basic_livelihood_rate",
+   "ext__screening_uptake"
+  ]
+ },
+ "transform": {
+  "ext__urban_population_share": "none",
+  "ext__physicians_per_1000": "none",
+  "ext__sex_ratio": "none",
+  "ext__fiscal_independence": "none",
+  "ext__pop80_share": "none",
+  "ext__hit_and_run_rate": "none",
+  "ext__traffic_culture_index": "none",
+  "ext__fires_per_10000": "none",
+  "ext__walking_rate": "none",
+  "ext__moderate_pa_rate": "none",
+  "ext__public_sport_fac_per100k": "none",
+  "ext__village_sport_fac_per100k": "none",
+  "ext__obesity_rate": "none",
+  "ext__smoking_rate": "none",
+  "ext__high_risk_drinking": "none",
+  "ext__basic_livelihood_rate": "none",
+  "ext__screening_uptake": "none",
+  "ext__tertiary_educated_share": "none",
+  "ext__medical_aid_care_share": "none",
+  "ext__perceived_stress_rate": "none",
+  "ext__older_single_household_share": "none",
+  "ext__clinics_per_100k": "none",
+  "ext__monthly_drinking_rate": "none",
+  "ext__nutrition_label_use_rate": "none",
+  "ext__employment_rate": "none",
+  "ext__green_area_share": "none"
+ },
+ "expected_direction": {
+  "ext__walking_rate": "-",
+  "ext__moderate_pa_rate": "-",
+  "ext__public_sport_fac_per100k": "-",
+  "ext__village_sport_fac_per100k": "-",
+  "ext__obesity_rate": "+",
+  "ext__smoking_rate": "+",
+  "ext__high_risk_drinking": "+",
+  "ext__basic_livelihood_rate": "+",
+  "ext__screening_uptake": "+"
+ },
+ "rules": {
+  "vif_action": "drop",
+  "likelihood": "lower WAIC of the forced-only Poisson and negative binomial models",
+  "set_choice": "principal model fixed in advance (main_set)",
+  "credible": "95% CrI excludes 1",
+  "vif_drop": 10,
+  "multiverse_specs": 200,
+  "main_model_note": "Principal model = S1_narrative_full (hypothesis variables + five fixed controls).",
+  "years": [
+   2011,
+   2024
+  ],
+  "windows": {
+   "W1_2011-15": [
+    2011,
+    2015
+   ],
+   "W2_2016-19": [
+    2016,
+    2019
+   ],
+   "W3_2020-24": [
+    2020,
+    2024
+   ]
+  },
+  "covid_post_from": 2020,
+  "windows_note": "three periods fixed before fitting"
+ },
+ "note": "HTN = people treated for hypertension (I10-I15), resident population denominator, reference dataset outcome HTN.",
+ "extra_columns": {
+  "ext__htn_cases": [
+   "EXT_canonical_pool_HTN.csv",
+   "htn_cases"
+  ],
+  "ext__htn_pop": [
+   "EXT_canonical_pool_HTN.csv",
+   "htn_pop"
+  ],
+  "ext__urban_population_share": [
+   "EXT_canonical_pool_HTN.csv",
+   "urban_population_share"
+  ],
+  "ext__physicians_per_1000": [
+   "EXT_canonical_pool_HTN.csv",
+   "physicians_per_1000"
+  ],
+  "ext__sex_ratio": [
+   "EXT_canonical_pool_HTN.csv",
+   "sex_ratio"
+  ],
+  "ext__fiscal_independence": [
+   "EXT_canonical_pool_HTN.csv",
+   "fiscal_independence"
+  ],
+  "ext__pop80_share": [
+   "EXT_canonical_pool_HTN.csv",
+   "pop80_share"
+  ],
+  "ext__hit_and_run_rate": [
+   "EXT_canonical_pool_HTN.csv",
+   "hit_and_run_rate"
+  ],
+  "ext__traffic_culture_index": [
+   "EXT_canonical_pool_HTN.csv",
+   "traffic_culture_index"
+  ],
+  "ext__fires_per_10000": [
+   "EXT_canonical_pool_HTN.csv",
+   "fires_per_10000"
+  ],
+  "ext__basic_livelihood_rate": [
+   "EXT_canonical_pool_HTN.csv",
+   "basic_livelihood_rate"
+  ],
+  "ext__clinics_per_100k": [
+   "EXT_canonical_pool_HTN.csv",
+   "clinics_per_100k"
+  ],
+  "ext__employment_rate": [
+   "EXT_canonical_pool_HTN.csv",
+   "employment_rate"
+  ],
+  "ext__green_area_share": [
+   "EXT_canonical_pool_HTN.csv",
+   "green_area_share"
+  ],
+  "ext__high_risk_drinking": [
+   "EXT_canonical_pool_HTN.csv",
+   "high_risk_drinking"
+  ],
+  "ext__medical_aid_care_share": [
+   "EXT_canonical_pool_HTN.csv",
+   "medical_aid_care_share"
+  ],
+  "ext__moderate_pa_rate": [
+   "EXT_canonical_pool_HTN.csv",
+   "moderate_pa_rate"
+  ],
+  "ext__monthly_drinking_rate": [
+   "EXT_canonical_pool_HTN.csv",
+   "monthly_drinking_rate"
+  ],
+  "ext__nutrition_label_use_rate": [
+   "EXT_canonical_pool_HTN.csv",
+   "nutrition_label_use_rate"
+  ],
+  "ext__obesity_rate": [
+   "EXT_canonical_pool_HTN.csv",
+   "obesity_rate"
+  ],
+  "ext__older_single_household_share": [
+   "EXT_canonical_pool_HTN.csv",
+   "older_single_household_share"
+  ],
+  "ext__perceived_stress_rate": [
+   "EXT_canonical_pool_HTN.csv",
+   "perceived_stress_rate"
+  ],
+  "ext__public_sport_fac_per100k": [
+   "EXT_canonical_pool_HTN.csv",
+   "public_sport_fac_per100k"
+  ],
+  "ext__screening_uptake": [
+   "EXT_canonical_pool_HTN.csv",
+   "screening_uptake"
+  ],
+  "ext__smoking_rate": [
+   "EXT_canonical_pool_HTN.csv",
+   "smoking_rate"
+  ],
+  "ext__tertiary_educated_share": [
+   "EXT_canonical_pool_HTN.csv",
+   "tertiary_educated_share"
+  ],
+  "ext__village_sport_fac_per100k": [
+   "EXT_canonical_pool_HTN.csv",
+   "village_sport_fac_per100k"
+  ],
+  "ext__walking_rate": [
+   "EXT_canonical_pool_HTN.csv",
+   "walking_rate"
+  ]
+ }
+}
